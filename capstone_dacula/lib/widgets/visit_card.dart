@@ -46,7 +46,6 @@ class VisitCard extends StatelessWidget {
                   ),
                 ),
               ),
-
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -55,7 +54,7 @@ class VisitCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: attended
                       ? const Color(0xFFE6EFE5)
-                      : const Color(0xFFF5E1E3),
+                      : AppColors.paleRose,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -91,9 +90,7 @@ class VisitCard extends StatelessWidget {
                 size: 15,
                 color: AppColors.dustyRose,
               ),
-
               const SizedBox(width: 6),
-
               Expanded(
                 child: Text(
                   formattedTime,
@@ -134,11 +131,14 @@ class VisitCard extends StatelessWidget {
               IconButton(
                 onPressed: onDelete,
                 tooltip: 'Delete visit',
-                icon: const Icon(Icons.delete_outline),
-                color: AppColors.maroon,
                 style: IconButton.styleFrom(
-                  backgroundColor: const Color(0xFFF5E1E3),
+                  backgroundColor: AppColors.paleRose,
+                  foregroundColor: AppColors.maroon,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
+                icon: const Icon(Icons.delete_outline),
               ),
             ],
           ),

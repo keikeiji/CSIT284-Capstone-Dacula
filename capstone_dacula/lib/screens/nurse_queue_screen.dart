@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/clinic_visit.dart';
@@ -47,7 +46,6 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
     }
   }
 
-  // Confirm before deleting a clinic visit.
   Future<void> _confirmDelete(ClinicVisit visit) async {
     if (visit.id == null) return;
 
@@ -153,7 +151,13 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Nurse Dashboard'),
+        title: const Text(
+          'CareTrack',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.5,
+          ),
+        ),
       ),
       body: SafeArea(
         child: Padding(
@@ -161,22 +165,56 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Clinic Queue',
-                style: TextStyle(
-                  fontSize: 27,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.darkBrown,
-                ),
+              Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppColors.paleRose,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.medical_services_rounded,
+                      color: AppColors.maroon,
+                      size: 27,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nurse Dashboard',
+                          style: TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.darkBrown,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'CIT-U Student Clinic',
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: AppColors.darkBrown,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
 
-              const SizedBox(height: 6),
+              const SizedBox(height: 12),
 
               const Text(
-                'Monitor and manage student clinic visits.',
+                'Monitor and manage student clinic visits in real time.',
                 style: TextStyle(
                   fontSize: 14,
                   color: AppColors.darkBrown,
+                  height: 1.4,
                 ),
               ),
 
@@ -233,9 +271,7 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
                                 color: AppColors.maroon,
                               ),
                             ),
-
                             const SizedBox(width: 12),
-
                             Expanded(
                               child: _SummaryCard(
                                 title: 'Pending',
@@ -256,9 +292,8 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
                           color: AppColors.darkBrown,
                         ),
 
-                        const SizedBox(height: 28),
+                        const SizedBox(height: 26),
 
-                        // FILTERS
                         const Text(
                           'Visit Records',
                           style: TextStyle(
@@ -270,6 +305,7 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
 
                         const SizedBox(height: 12),
 
+                        // FILTERS
                         Wrap(
                           spacing: 8,
                           children: [
@@ -289,7 +325,7 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
                                 });
                               },
                               selectedColor: AppColors.maroon,
-                              backgroundColor: AppColors.ivory,
+                              backgroundColor: Colors.white,
                               labelStyle: TextStyle(
                                 color: isSelected
                                     ? AppColors.ivory
@@ -383,7 +419,7 @@ class _SummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.ivory,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: AppColors.mutedBeige,
@@ -396,9 +432,7 @@ class _SummaryCard extends StatelessWidget {
             color: color,
             size: 27,
           ),
-
           const SizedBox(width: 12),
-
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,9 +444,7 @@ class _SummaryCard extends StatelessWidget {
                     color: AppColors.darkBrown,
                   ),
                 ),
-
                 const SizedBox(height: 4),
-
                 Text(
                   '$count',
                   style: const TextStyle(

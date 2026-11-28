@@ -69,11 +69,15 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
           ),
           title: const Text(
             'Visit Submitted!',
-            style: TextStyle(color: AppColors.darkBrown),
+            style: TextStyle(
+              color: AppColors.darkBrown,
+            ),
           ),
           content: const Text(
             'Your clinic visit has been recorded successfully.',
-            style: TextStyle(color: AppColors.darkBrown),
+            style: TextStyle(
+              color: AppColors.darkBrown,
+            ),
           ),
           actions: [
             TextButton(
@@ -89,7 +93,9 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
               },
               child: const Text(
                 'Done',
-                style: TextStyle(color: AppColors.maroon),
+                style: TextStyle(
+                  color: AppColors.maroon,
+                ),
               ),
             ),
           ],
@@ -117,7 +123,13 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Student Visit Form'),
+        title: const Text(
+          'CareTrack',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.5,
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -127,16 +139,24 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
-                  Icons.local_hospital_outlined,
-                  color: AppColors.maroon,
-                  size: 38,
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: AppColors.paleRose,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: const Icon(
+                    Icons.health_and_safety_rounded,
+                    color: AppColors.maroon,
+                    size: 34,
+                  ),
                 ),
 
-                const SizedBox(height: 18),
+                const SizedBox(height: 20),
 
                 const Text(
-                  'Log Your Clinic Visit',
+                  'Student Visit Form',
                   style: TextStyle(
                     fontSize: 27,
                     fontWeight: FontWeight.bold,
@@ -147,8 +167,8 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
                 const SizedBox(height: 8),
 
                 const Text(
-                  'Please provide the necessary information '
-                  'about your clinic visit.',
+                  'Welcome to CareTrack! Please provide the '
+                  'necessary information about your clinic visit.',
                   style: TextStyle(
                     fontSize: 14,
                     height: 1.5,
@@ -211,7 +231,6 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
 
                 const SizedBox(height: 25),
 
-                // AUTOMATIC TIMESTAMP
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
@@ -228,11 +247,12 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
                         Icons.access_time,
                         color: AppColors.maroon,
                       ),
+
                       const SizedBox(width: 12),
+
                       Expanded(
                         child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             const Text(
                               'Visit Date & Time',
@@ -241,7 +261,9 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
                                 color: AppColors.darkBrown,
                               ),
                             ),
+
                             const SizedBox(height: 4),
+
                             Text(
                               _submittedTime == null
                                   ? 'Automatically recorded upon submission'
@@ -276,7 +298,9 @@ class _StudentVisitScreenState extends State<StudentVisitScreen> {
                           )
                         : const Icon(Icons.send_outlined),
                     label: Text(
-                      _isSubmitting ? 'Submitting...' : 'Submit Visit',
+                      _isSubmitting
+                          ? 'Submitting...'
+                          : 'Submit Visit',
                     ),
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.maroon,

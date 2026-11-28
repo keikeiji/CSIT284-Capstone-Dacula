@@ -23,12 +23,13 @@ Future<void> main() async {
 }
 
 class AppColors {
-  static const Color maroon = Color(0xFF800000);
-  static const Color ivory = Color(0xFFFFF8E7);
-  static const Color darkBrown = Color(0xFF4E342E);
-  static const Color beige = Color(0xFFF5E6CC);
-  static const Color mutedBeige = Color(0xFFE8DCC8);
-  static const Color dustyRose = Color(0xFFD8A7A7);
+  static const Color maroon = Color(0xFF742C42);
+  static const Color ivory = Color(0xFFF8F5F0);
+  static const Color darkBrown = Color(0xFF3D3030);
+  static const Color beige = Color(0xFFE8E2DC);
+  static const Color mutedBeige = Color(0xFFE8E2DC);
+  static const Color dustyRose = Color(0xFFA66B78);
+  static const Color paleRose = Color(0xFFEFE5E6);
 }
 
 class ClinicVisitApp extends StatelessWidget {
@@ -37,7 +38,7 @@ class ClinicVisitApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Clinic Visit Log',
+      title: 'CareTrack',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -67,8 +68,11 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Clinic Visit Log',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          'CareTrack',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            letterSpacing: 0.5,
+          ),
         ),
       ),
       body: Center(
@@ -77,31 +81,75 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.local_hospital_rounded,
-                size: 85,
-                color: AppColors.maroon,
+              Container(
+                width: 105,
+                height: 105,
+                decoration: BoxDecoration(
+                  color: AppColors.paleRose,
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                child: const Icon(
+                  Icons.health_and_safety_rounded,
+                  size: 65,
+                  color: AppColors.maroon,
+                ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
+
               const Text(
-                'Welcome to the Clinic Visit Log',
+                'CareTrack',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 23,
+                  fontSize: 30,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.maroon,
+                  letterSpacing: 0.5,
+                ),
+              ),
+              const SizedBox(height: 8),
+
+              const Text(
+                'CIT-U Student Clinic Visit Management System',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.darkBrown,
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              const Text(
+                'A simpler way to manage student clinic visits.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppColors.darkBrown,
+                ),
+              ),
+              const SizedBox(height: 36),
+
+              const Text(
+                'Welcome!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21,
                   fontWeight: FontWeight.bold,
                   color: AppColors.darkBrown,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
+
               const Text(
                 'Please select your access type to continue.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 14,
                   color: AppColors.darkBrown,
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 28),
+
               _buildAccessButton(
                 context,
                 title: 'Student',
@@ -117,6 +165,7 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 16),
+
               _buildAccessButton(
                 context,
                 title: 'Nurse',
