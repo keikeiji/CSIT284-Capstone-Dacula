@@ -34,6 +34,11 @@ class ClinicVisitService {
     });
   }
 
+  // Delete a clinic visit.
+  Future<void> deleteVisit(String documentId) async {
+    await _visitsCollection.doc(documentId).delete();
+  }
+
   // Add the 10 original sample visits without creating duplicates.
   Future<void> addInitialVisitsIfMissing() async {
     for (final visit in ClinicVisitData.visits) {

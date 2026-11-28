@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../main.dart';
 import '../models/clinic_visit.dart';
@@ -38,6 +39,85 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
         const SnackBar(
           content: Text(
             'Unable to update visit status. Please try again.',
+          ),
+          backgroundColor: AppColors.maroon,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  // Confirm before deleting a clinic visit.
+  Future<void> _confirmDelete(ClinicVisit visit) async {
+    if (visit.id == null) return;
+
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.ivory,
+          title: const Text(
+            'Delete Clinic Visit?',
+            style: TextStyle(
+              color: AppColors.darkBrown,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          content: Text(
+            'Are you sure you want to delete the visit record '
+            'of ${visit.studentId}? This action cannot be undone.',
+            style: const TextStyle(
+              color: AppColors.darkBrown,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text(
+                'Cancel',
+                style: TextStyle(
+                  color: AppColors.darkBrown,
+                ),
+              ),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              style: FilledButton.styleFrom(
+                backgroundColor: AppColors.maroon,
+                foregroundColor: AppColors.ivory,
+              ),
+              child: const Text('Delete'),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete != true || !mounted) return;
+
+    try {
+      await _visitService.deleteVisit(visit.id!);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Clinic visit deleted successfully.'),
+          backgroundColor: AppColors.maroon,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Unable to delete clinic visit. Please try again.',
           ),
           backgroundColor: AppColors.maroon,
           behavior: SnackBarBehavior.floating,
@@ -102,7 +182,6 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
 
               const SizedBox(height: 24),
 
-              // FIRESTORE VISIT STREAM
               Expanded(
                 child: StreamBuilder<List<ClinicVisit>>(
                   stream: _visitService.getVisits(),
@@ -252,9 +331,8 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
                                 )
                               : ListView.separated(
                                   itemCount: displayedVisits.length,
-                                  separatorBuilder:
-                                      (context, index) =>
-                                          const SizedBox(height: 12),
+                                  separatorBuilder: (context, index) =>
+                                      const SizedBox(height: 12),
                                   itemBuilder: (context, index) {
                                     final visit =
                                         displayedVisits[index];
@@ -267,6 +345,8 @@ class _NurseQueueScreenState extends State<NurseQueueScreen> {
                                       ),
                                       onAttend: () =>
                                           _markAsAttended(visit),
+                                      onDelete: () =>
+                                          _confirmDelete(visit),
                                     );
                                   },
                                 ),

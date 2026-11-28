@@ -7,12 +7,14 @@ class VisitCard extends StatelessWidget {
   final ClinicVisit visit;
   final String formattedTime;
   final VoidCallback onAttend;
+  final VoidCallback onDelete;
 
   const VisitCard({
     super.key,
     required this.visit,
     required this.formattedTime,
     required this.onAttend,
+    required this.onDelete,
   });
 
   @override
@@ -104,27 +106,42 @@ class VisitCard extends StatelessWidget {
             ],
           ),
 
-          if (!attended) ...[
-            const SizedBox(height: 15),
+          const SizedBox(height: 15),
 
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: onAttend,
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.maroon,
-                  foregroundColor: AppColors.ivory,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
+          Row(
+            children: [
+              if (!attended)
+                Expanded(
+                  child: FilledButton(
+                    onPressed: onAttend,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.maroon,
+                      foregroundColor: AppColors.ivory,
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                    child: const Text('Mark as Attended'),
                   ),
                 ),
-                child: const Text('Mark as Attended'),
+
+              if (!attended)
+                const SizedBox(width: 10),
+
+              IconButton(
+                onPressed: onDelete,
+                tooltip: 'Delete visit',
+                icon: const Icon(Icons.delete_outline),
+                color: AppColors.maroon,
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xFFF5E1E3),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ],
       ),
     );
