@@ -18,3 +18,22 @@ CareTrack aims to make the recording and monitoring of student clinic visits eas
 - Dart
 - Firebase Authentication
 - Cloud Firestore
+
+## How to Run the Project
+
+1. Clone or download this repository.
+2. Open the project folder in your IDE.
+3. Open the terminal in the Flutter project directory.
+4. Run the following command:
+
+   ```bash
+   flutter pub get
+   ```
+
+5. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+**Note:** Firebase configuration is required for the application to connect to its backend.
